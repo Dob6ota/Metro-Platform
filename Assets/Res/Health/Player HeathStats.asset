@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.HealthStats
   MaxHealth:
     HitPoints: 100
-    ResistancePgysical: 0
+    ResistancePsychological: 5
+    ResistanceMagic: 0
+    ResistanceJust: 0

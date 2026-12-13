@@ -8,7 +8,7 @@ namespace MetroPlatform
     public class Projectile : DebuggableMonoBehaviour
     {
         [Header("Settings")]
-        [SerializeField] private float _damage = 6.0f;
+        [SerializeField] private DamageStats _damageStats;
         [SerializeField] private float _speed = 6.0f;
         [SerializeField] private Vector3 _direction = Vector3.right;
 
@@ -67,7 +67,7 @@ namespace MetroPlatform
                 {
                     Debug.Log($"Projectile damageable: {demageable.GetType().ToString()}");
                 }
-                demageable.ReceiveDamage(_damage);
+                demageable.ReceiveDamage(_damageStats.GetDamage(_damageStats.Type), _damageStats.Type);
             }
         }
     }

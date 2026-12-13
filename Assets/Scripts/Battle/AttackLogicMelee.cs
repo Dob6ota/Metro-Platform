@@ -10,7 +10,7 @@ namespace MetroPlatform
     [CreateAssetMenu(fileName = "AttackLogicMelee new", menuName = "Scriptable Objects/AttackLogicMelee")]
     public class AttackLogicMelee : DebuggableScriptableObject
     {
-        [SerializeField] public float Damage = 5f;
+        [SerializeField] private DamageStats _damageStats;
 
         [HideInInspector] public int AnimAttackParamHash;
         [SerializeField] protected string AnimAttackName;
@@ -22,7 +22,7 @@ namespace MetroPlatform
 
         public void Attack(Collider2D collider, ContactFilter2D contactFilter, float distance)
         {
-            Vector2 castDir = collider.transform.TransformDirection(Vector2.right);
+            Vector2 castDir = collider.transform.TransformDirection(Vector2.right);  //перевод из локальной коорды в глобальныю
             List<RaycastHit2D> raycastHits = new List<RaycastHit2D>();
 
             collider.Cast(castDir, contactFilter, raycastHits, distance);
@@ -32,7 +32,7 @@ namespace MetroPlatform
                 ConditDebugLog($"PlayerAttack.Attack hit: {hit.transform.name}");
                 if (hit.transform.TryGetComponent<IDamageable>(out IDamageable dmgTarget))
                 {
-                    dmgTarget.ReceiveDamage(Damage);
+                    dmgTarget.ReceiveDamage(_damageStats.GetDamage(_damageStats.Type), _damageStats.Type);
                 }
             }
         }

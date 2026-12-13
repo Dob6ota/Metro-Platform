@@ -24,7 +24,8 @@ namespace MetroPlatform
         {
             var spawnedInst = Instantiate(_projPrefab, _attackT.position, Quaternion.identity);
 
-            if (spawnedInst.TryGetComponent<Projectile>(out Projectile projectile))
+            Projectile projectile = spawnedInst.GetComponent<Projectile>();
+            if (projectile != null)
             {
                 projectile.Initialize(_projSpeed, _projDirection, _collider);
             }

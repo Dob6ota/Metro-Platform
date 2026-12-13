@@ -1,11 +1,12 @@
 using Unity.Cinemachine;
 using UnityEngine;
+using static MetroPlatform.DamageStats;
 
 namespace MetroPlatform
 {
     public class Spikes : DebuggableMonoBehaviour
     {
-        [SerializeField] private float _damage = 10f;
+        [SerializeField] private DamageStats _damageStats;
         private void Start()
         {
         
@@ -26,7 +27,7 @@ namespace MetroPlatform
                 {
                     Debug.Log($"Spikes damageable: {demageable.GetType().ToString()}");
                 }
-                demageable.ReceiveDamage(_damage);
+                demageable.ReceiveDamage(_damageStats.GetDamage(_damageStats.Type), _damageStats.Type);
             }
         }
     }

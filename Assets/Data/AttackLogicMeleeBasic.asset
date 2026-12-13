@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: AttackLogicMeleeBasic
   m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.AttackLogicMelee
   Debugging: 0
-  Damage: 5
+  _damageStats: {fileID: 11400000, guid: 39755d0dbf0706f42bf9db1aaea010a8, type: 2}
   AnimAttackParamHash: -1048419971
   AnimAttackName: AttackPunch
