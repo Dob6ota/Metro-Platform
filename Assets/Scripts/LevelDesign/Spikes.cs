@@ -27,7 +27,7 @@ namespace MetroPlatform
                 {
                     Debug.Log($"Spikes damageable: {demageable.GetType().ToString()}");
                 }
-                demageable.ReceiveDamage(_damageStats.GetDamage(_damageStats.Type), _damageStats.Type);
+                demageable.ReceiveDamage(_damageStats);
             }
         }
     }

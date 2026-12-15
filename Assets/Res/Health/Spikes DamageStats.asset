@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Spikes DamageStats
   m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.DamageStats
   PsychologicalDamage: 10
-  MagicDamage: 0
-  JustDamage: 0
+  MagicDamage: 5
+  JustDamage: 2
   Type: 0

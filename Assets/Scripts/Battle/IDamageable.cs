@@ -4,7 +4,7 @@ namespace MetroPlatform
 {
     public interface IDamageable
     {
-        void ReceiveDamage(float damage, DamageStats.Damage damageType)
+        void ReceiveDamage(DamageStats damageStats)
         {
 
         }

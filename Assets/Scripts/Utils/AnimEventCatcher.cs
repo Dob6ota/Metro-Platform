@@ -17,7 +17,9 @@ namespace MetroPlatform
 
         public void AnimFinished()
         {
+            /*
             _playerAttack.Attack();
+            */
         }
     }
 }

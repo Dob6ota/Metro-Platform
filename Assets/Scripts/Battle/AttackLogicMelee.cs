@@ -32,7 +32,7 @@ namespace MetroPlatform
                 ConditDebugLog($"PlayerAttack.Attack hit: {hit.transform.name}");
                 if (hit.transform.TryGetComponent<IDamageable>(out IDamageable dmgTarget))
                 {
-                    dmgTarget.ReceiveDamage(_damageStats.GetDamage(_damageStats.Type), _damageStats.Type);
+                    dmgTarget.ReceiveDamage(_damageStats);
                 }
             }
         }
